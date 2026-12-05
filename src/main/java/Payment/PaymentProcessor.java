@@ -52,8 +52,4 @@ public class PaymentProcessor {
 	public void cancelPayment(Payment payment) {
 		payment.m_state = PaymentState.ABORTED;
 	}
-	
-	public PaymentState getPaymentState(Payment payment) {
-		return payment.m_state;
-	}
 }

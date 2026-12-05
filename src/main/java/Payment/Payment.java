@@ -15,4 +15,8 @@ public class Payment {
 		m_type = type;
 		m_state = PaymentState.STARTED;
 	}
+
+	public PaymentState getPaymentState() {
+		return m_state;
+	}
 }
