@@ -12,12 +12,12 @@ public class BancontactPayment extends Payment {
     @Override
     public boolean pay(PaymentProcessor paymentProcessor) {
         boolean success = true;
-        m_state = PaymentState.OPEN;
-        m_amount += COST;
+        setState(PaymentState.OPEN);
+        setAmount(getAmount() + COST);
         if (paymentProcessor.m_externalPayments.bancontactPayment(this)) {
-            m_state = PaymentState.SUCCEED;
+            setState(PaymentState.SUCCEED);
         } else {
-            m_state = PaymentState.FAILED;
+            setState(PaymentState.FAILED);
         }
         return success;
     }

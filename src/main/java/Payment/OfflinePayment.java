@@ -11,7 +11,7 @@ public class OfflinePayment extends Payment {
     @Override
     public boolean pay(PaymentProcessor paymentProcessor) {
         boolean success = true;
-        m_state = PaymentState.OPEN;
+        setState(PaymentState.OPEN);
         return success;
     }
 }

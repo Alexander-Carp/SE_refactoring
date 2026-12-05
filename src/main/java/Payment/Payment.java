@@ -4,16 +4,48 @@ import Core.Order;
 
 public abstract class Payment {
 
-	public PaymentState m_state;
-	public double m_amount;
-	public Order m_order;
-	public String m_type;
+    private PaymentState m_state;
+	private double m_amount;
+	private Order m_order;
+	private String m_type;
 	
 	public Payment(double amount, Order order, String type) {
 		m_amount = amount;
 		m_order = order;
 		m_type = type;
 		m_state = PaymentState.STARTED;
+	}
+
+	public PaymentState getState() {
+		return m_state;
+	}
+
+	public void setState(PaymentState m_state) {
+		this.m_state = m_state;
+	}
+
+	public double getAmount() {
+		return m_amount;
+	}
+
+	public void setAmount(double m_amount) {
+		this.m_amount = m_amount;
+	}
+
+	public Order getOrder() {
+		return m_order;
+	}
+
+	public void setOrder(Order m_order) {
+		this.m_order = m_order;
+	}
+
+	public String getType() {
+		return m_type;
+	}
+
+	public void setType(String m_type) {
+		this.m_type = m_type;
 	}
 
 	public abstract boolean pay(PaymentProcessor paymentProcessor);
