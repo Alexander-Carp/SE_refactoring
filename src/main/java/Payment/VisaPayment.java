@@ -14,7 +14,7 @@ public class VisaPayment extends Payment {
         boolean success = true;
         setState(PaymentState.OPEN);
         setAmount(getAmount() + COST);
-        if (paymentProcessor.m_externalPayments.visaPayment(this)) {
+        if (paymentProcessor.getExternalPayments().visaPayment(this)) {
             setState(PaymentState.SUCCEED);
         } else {
             setState(PaymentState.FAILED);

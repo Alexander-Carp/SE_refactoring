@@ -14,7 +14,7 @@ public class BancontactPayment extends Payment {
         boolean success = true;
         setState(PaymentState.OPEN);
         setAmount(getAmount() + COST);
-        if (paymentProcessor.m_externalPayments.bancontactPayment(this)) {
+        if (paymentProcessor.getExternalPayments().bancontactPayment(this)) {
             setState(PaymentState.SUCCEED);
         } else {
             setState(PaymentState.FAILED);
