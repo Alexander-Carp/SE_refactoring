@@ -11,9 +11,7 @@ public class MastercardPayment extends Payment {
 
     @Override
     public boolean pay(PaymentProcessor paymentProcessor) {
-        boolean success = true;
-        setState(PaymentState.OPEN);
-        setAmount(getAmount() + COST);
+        boolean success = initiatePayment(COST);
         if (paymentProcessor.getExternalPayments().mastercardPayment(this)) {
             setState(PaymentState.SUCCEED);
         } else {

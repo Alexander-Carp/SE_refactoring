@@ -50,6 +50,13 @@ public abstract class Payment {
 
 	public abstract boolean pay(PaymentProcessor paymentProcessor);
 
+	protected boolean initiatePayment(double COST) {
+		boolean success = true;
+		setState(PaymentState.OPEN);
+		setAmount(getAmount() + COST);
+		return success;
+	}
+
 	public void setOfflinePayed() {
 		if (m_type == "OFFLINE") {
 			m_state = PaymentState.SUCCEED;

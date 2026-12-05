@@ -11,9 +11,7 @@ public class VisaPayment extends Payment {
 
     @Override
     public boolean pay(PaymentProcessor paymentProcessor) {
-        boolean success = true;
-        setState(PaymentState.OPEN);
-        setAmount(getAmount() + COST);
+        boolean success = initiatePayment(COST);
         if (paymentProcessor.getExternalPayments().visaPayment(this)) {
             setState(PaymentState.SUCCEED);
         } else {
