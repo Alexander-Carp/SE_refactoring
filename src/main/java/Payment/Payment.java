@@ -16,6 +16,12 @@ public class Payment {
 		m_state = PaymentState.STARTED;
 	}
 
+	public void setOfflinePayed() {
+		if (m_type == "OFFLINE") {
+			m_state = PaymentState.SUCCEED;
+		}
+	}
+
 	public void cancelPayment() {
 		m_state = PaymentState.ABORTED;
 	}

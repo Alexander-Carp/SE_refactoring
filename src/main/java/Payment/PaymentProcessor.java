@@ -42,10 +42,4 @@ public class PaymentProcessor {
 		
 		return success;
 	}
-	
-	public void setOfflinePayed(Payment payment) {
-		if (payment.m_type == "OFFLINE") {
-			payment.m_state = PaymentState.SUCCEED;
-		}
-	}
 }
