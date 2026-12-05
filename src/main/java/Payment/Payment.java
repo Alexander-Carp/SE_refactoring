@@ -16,6 +16,10 @@ public class Payment {
 		m_state = PaymentState.STARTED;
 	}
 
+	public void cancelPayment() {
+		m_state = PaymentState.ABORTED;
+	}
+
 	public PaymentState getPaymentState() {
 		return m_state;
 	}

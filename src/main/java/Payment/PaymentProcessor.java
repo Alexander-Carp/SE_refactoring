@@ -48,8 +48,4 @@ public class PaymentProcessor {
 			payment.m_state = PaymentState.SUCCEED;
 		}
 	}
-	
-	public void cancelPayment(Payment payment) {
-		payment.m_state = PaymentState.ABORTED;
-	}
 }
